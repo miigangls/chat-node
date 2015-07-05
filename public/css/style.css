@@ -1,0 +1,33 @@
+/*=============================================
+Estilos del chat
+=============================================*/
+
+body{
+	background:#f4f6f9;
+	padding-top:40px;
+}
+
+#mensajes{
+	list-style:none;
+	margin:0 0 15px;
+	padding:10px;
+	height:300px;
+	overflow-y:auto;
+	background:#fff;
+	border:1px solid #ddd;
+	border-radius:4px;
+}
+
+#mensajes li{
+	padding:4px 0;
+	border-bottom:1px solid #f0f0f0;
+}
+
+#mensajes li:last-child{
+	border-bottom:none;
+}
+
+#mensajes .hora{
+	color:#999;
+	font-size:12px;
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Chat en tiempo real</title>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+	<div class="container">
+
+		<div class="row">
+
+			<div class="col-md-6 col-md-offset-3">
+
+				<div class="panel panel-primary">
+
+					<div class="panel-heading">
+						Chat en tiempo real
+						<span class="badge pull-right" id="conectados">0 en línea</span>
+					</div>
+
+					<div class="panel-body">
+
+						<div id="login">
+							<div class="form-group">
+								<label for="nombre">Tu nombre</label>
+								<input type="text" id="nombre" class="form-control" placeholder="Escribe tu nombre" autofocus>
+							</div>
+							<button class="btn btn-primary btn-block" id="entrar">Entrar al chat</button>
+						</div>
+
+						<div id="sala" class="hidden">
+
+							<ul id="mensajes"></ul>
+
+							<form id="formulario">
+								<div class="input-group">
+									<input type="text" id="texto" class="form-control" placeholder="Escribe un mensaje" autocomplete="off">
+									<span class="input-group-btn">
+										<button class="btn btn-primary" type="submit">Enviar</button>
+									</span>
+								</div>
+							</form>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+	<script src="/socket.io/socket.io.js"></script>
+	<script src="js/chat.js"></script>
+
+</body>
+</html>
