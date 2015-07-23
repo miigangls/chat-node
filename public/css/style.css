@@ -31,3 +31,7 @@ body{
 	color:#999;
 	font-size:12px;
 }
+
+#mensajes li.propio{
+	background:#e7f3fe;
+}

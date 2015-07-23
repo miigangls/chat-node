@@ -54,6 +54,11 @@ socket.on('mensaje', function(datos){
 		$('<span>').text(datos.texto)
 	);
 
+	// Resalta los mensajes que envié yo
+	if(datos.usuario === nombre){
+		item.addClass('propio');
+	}
+
 	$('#mensajes').append(item);
 
 	// Baja el scroll hasta el último mensaje
