@@ -25,6 +25,11 @@ io.on('connection', function(socket){
 
 	console.log('Usuario conectado. Total: ' + usuarios);
 
+	// Avisa a los demás que alguien está escribiendo
+	socket.on('escribiendo', function(usuario){
+		socket.broadcast.emit('escribiendo', usuario);
+	});
+
 	// Reenvía el mensaje a todos los conectados
 	socket.on('mensaje', function(datos){
 

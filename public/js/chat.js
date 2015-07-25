@@ -72,3 +72,35 @@ socket.on('usuarios', function(total){
 	$('#conectados').text(total + (total === 1 ? ' conectado' : ' conectados'));
 
 });
+
+/*--------- Aviso de "está escribiendo" ---------*/
+
+var avisoEscritura = null;
+var ocultarEscritura = null;
+
+$('#texto').on('input', function(){
+
+	// Avisa una vez cada 2 segundos como máximo
+	if(avisoEscritura){
+		return;
+	}
+
+	socket.emit('escribiendo', nombre);
+
+	avisoEscritura = setTimeout(function(){
+		avisoEscritura = null;
+	}, 2000);
+
+});
+
+socket.on('escribiendo', function(usuario){
+
+	$('#escribiendo').text(usuario + ' está escribiendo...');
+
+	clearTimeout(ocultarEscritura);
+
+	ocultarEscritura = setTimeout(function(){
+		$('#escribiendo').text('');
+	}, 2500);
+
+});
