@@ -65,6 +65,23 @@ socket.on('mensaje', function(datos){
 	var lista = $('#mensajes');
 	lista.scrollTop(lista.prop('scrollHeight'));
 
+	// Cuenta los no leídos en el título si la pestaña está oculta
+	if(document.hidden){
+		noLeidos++;
+		document.title = '(' + noLeidos + ') Chat en tiempo real';
+	}
+
+});
+
+var noLeidos = 0;
+
+document.addEventListener('visibilitychange', function(){
+
+	if(!document.hidden){
+		noLeidos = 0;
+		document.title = 'Chat en tiempo real';
+	}
+
 });
 
 socket.on('usuarios', function(total){
